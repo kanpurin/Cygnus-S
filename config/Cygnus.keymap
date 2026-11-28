@@ -46,8 +46,8 @@
             timeout-ms = <500>;
         };
 
-        automation_mode_toggle {
-            bindings = <&automation_toggle>;
+        zbn_text {
+            bindings = <&zbn_text_macro>;
             key-positions = <22 26 29 33>;
             timeout-ms = <150>;
         };
@@ -59,6 +59,16 @@
     };
 
     macros {
+        zbn_text_macro: zbn_text_macro {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            label = "ZBN_TEXT";
+            wait-ms = <20>;
+            tap-ms = <10>;
+            bindings = <&kp H>, <&kp N7>, <&kp N0>, <&kp N9>, <&kp N8>,
+                       <&kp N8>, <&kp N4>, <&kp N7>, <&kp N7>;
+        };
+
         layer1_ctrl_hold: layer1_ctrl_hold {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -93,12 +103,6 @@
             compatible = "cygnus,auto-click";
             #binding-cells = <0>;
             display-name = "Toggle 5-second left click";
-        };
-
-        automation_toggle: automation_toggle {
-            compatible = "cygnus,mouse-jiggle";
-            #binding-cells = <0>;
-            display-name = "Toggle 3-minute cursor movement";
         };
 
         layer1_a_taps: layer1_a_taps {
